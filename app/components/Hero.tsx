@@ -15,7 +15,7 @@ export default function Hero() {
       <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-white/[0.03] blur-3xl" />
 
       {/* hero */}
-      <div className="relative z-20 flex min-h-screen items-center px-6 pb-24 pt-36 md:px-10 md:pb-20 md:pt-40">
+      <div className="relative z-20 flex min-h-screen items-center px-6 pb-24 pt-40 md:px-10 md:pb-20 md:pt-44">
         <div className="relative w-full">
           {/* image */}
           <motion.div

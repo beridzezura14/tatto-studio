@@ -302,18 +302,18 @@ const languageChangeEvent = "ink-noir-language-change";
 
 function getStoredLanguage(): Language {
   if (typeof window === "undefined") {
-    return "ka";
+    return "en";
   }
 
   const savedLanguage = window.localStorage.getItem(languageStorageKey);
 
   return savedLanguage === "en" || savedLanguage === "ka"
     ? savedLanguage
-    : "ka";
+    : "en";
 }
 
 function getServerLanguage(): Language {
-  return "ka";
+  return "en";
 }
 
 function subscribeToLanguageChange(callback: () => void) {

@@ -11,6 +11,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const { language, setLanguage, copy } = useLanguage();
+  const isGeorgian = language === "ka";
 
   const navItems = [
     { label: copy.header.home, href: "/" },
@@ -21,50 +22,64 @@ export default function Header() {
   return (
     <>
       <motion.header
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease }}
-        className="fixed left-0 right-0 top-0 z-50 px-4 py-4 md:px-8"
+        transition={{ duration: 0.7, ease }}
+        className="fixed left-0 right-0 top-0 z-50 bg-[#050505]/82 px-6 py-6 text-[#f5f1ea] backdrop-blur-md md:px-10"
       >
-        <div className="flex w-full items-center justify-between border border-white/10 bg-[#050505]/75 px-4 py-3 text-[#f5f1ea] shadow-[0_18px_60px_rgba(0,0,0,0.35)] backdrop-blur-xl md:px-6">
-          <Link href="/" className="group relative z-50 flex items-center gap-3">
-            <b className="brand-mark grid h-8 w-8 place-items-center rounded-full border border-white/15 text-[11px] font-black tracking-normal transition group-hover:border-white/40">
-              N
-            </b>
-            <b className="brand-logo text-sm font-black uppercase tracking-[0.35em]">
+        <div className="flex w-full items-center justify-between">
+          <Link href="/" className="group flex items-center gap-4">
+            <b className="brand-logo text-sm font-black uppercase tracking-[0.38em] transition group-hover:text-white/65">
               INK/NOIR
             </b>
+            <span className="hidden h-px w-10 bg-white/18 transition group-hover:w-14 group-hover:bg-white/45 md:block" />
+            <span className="hidden text-[10px] tracking-[0.16em] text-white/30 md:block">
+              Tbilisi Studio
+            </span>
           </Link>
 
-          <div className="hidden items-center gap-5 md:flex">
-            <nav className="flex items-center gap-1 border border-white/10 bg-white/[0.03] px-1 py-1 text-[11px] uppercase tracking-[0.18em] text-white/55">
+          <div className="hidden items-center gap-8 md:flex">
+            <nav
+              className={`flex items-center gap-8 uppercase text-white/48 ${
+                isGeorgian
+                  ? "text-[13px] tracking-[0.08em]"
+                  : "text-[11px] tracking-[0.22em]"
+              }`}
+            >
               {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="px-4 py-2 transition hover:bg-white/[0.06] hover:text-white"
+                  className="relative py-2 transition hover:text-white"
                 >
                   {item.label}
+                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-white transition-all duration-300 hover:w-full" />
                 </Link>
               ))}
             </nav>
 
+            <a
+              href="#booking"
+              className={`border-l border-white/14 pl-8 font-black uppercase text-white transition hover:text-white/55 ${
+                isGeorgian
+                  ? "text-[13px] tracking-[0.08em]"
+                  : "text-[11px] tracking-[0.22em]"
+              }`}
+            >
+              {copy.header.booking}
+            </a>
+
             <LanguageToggle language={language} setLanguage={setLanguage} />
           </div>
 
-          <div className="relative z-50 flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-4 md:hidden">
             <LanguageToggle language={language} setLanguage={setLanguage} />
-
             <button
               onClick={() => setIsOpen((prev) => !prev)}
-              className="flex h-10 w-10 items-center justify-center border border-white/10 bg-white/[0.04] transition hover:border-white/30"
+              className="text-white"
               aria-label="Toggle menu"
             >
-              {isOpen ? (
-                <X size={21} className="text-white" />
-              ) : (
-                <Menu size={21} className="text-white" />
-              )}
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
@@ -77,18 +92,18 @@ export default function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
-            className="fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-xl"
+            className="fixed inset-0 z-40 bg-[#050505] text-[#f5f1ea]"
           >
-            <div className="flex min-h-screen flex-col justify-center px-6 pt-24">
-              <div className="space-y-7">
+            <div className="flex min-h-screen flex-col justify-center px-6">
+              <div className="space-y-8">
                 {navItems.map((item, index) => (
                   <motion.div
                     key={item.href}
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ opacity: 0, y: 34 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 40 }}
+                    exit={{ opacity: 0, y: 34 }}
                     transition={{
-                      duration: 0.6,
+                      duration: 0.55,
                       delay: index * 0.08,
                       ease,
                     }}
@@ -96,7 +111,7 @@ export default function Header() {
                     <Link
                       href={item.href}
                       onClick={() => setIsOpen(false)}
-                      className="block border-b border-white/10 pb-5 text-[13vw] font-semibold leading-[1.08] tracking-normal text-[#f5f1ea] transition hover:text-white/60"
+                      className="block text-[13vw] font-semibold leading-[1.05] tracking-normal transition hover:text-white/55"
                     >
                       {item.label}
                     </Link>
@@ -108,11 +123,18 @@ export default function Header() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.35 }}
-                className="mt-16"
+                className="mt-20 flex items-center justify-between border-t border-white/12 pt-8"
               >
-                <p className="text-xs tracking-[0.12em] text-white/35">
+                <p className="text-xs tracking-[0.14em] text-white/35">
                   {copy.header.studio}
                 </p>
+                <a
+                  href="#booking"
+                  onClick={() => setIsOpen(false)}
+                  className="text-xs font-black uppercase tracking-[0.2em]"
+                >
+                  {copy.header.booking}
+                </a>
               </motion.div>
             </div>
           </motion.div>
@@ -129,19 +151,18 @@ type LanguageToggleProps = {
 
 function LanguageToggle({ language, setLanguage }: LanguageToggleProps) {
   return (
-    <div className="flex items-center border border-white/10 bg-white/[0.03] p-1 text-[10px] font-black uppercase tracking-[0.16em] text-white/35">
-      {(["ka", "en"] as const).map((item) => (
+    <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.18em] text-white/34">
+      {(["ka", "en"] as const).map((item, index) => (
         <button
           key={item}
           onClick={() => setLanguage(item)}
-          className={`px-3 py-2 transition ${
-            language === item
-              ? "bg-white text-black hover:text-black"
-              : "hover:text-white"
+          className={`transition ${
+            language === item ? "text-white" : "hover:text-white"
           }`}
           aria-pressed={language === item}
         >
           {item === "ka" ? "ქარ" : "EN"}
+          {index === 0 && <span className="ml-2 text-white/20">/</span>}
         </button>
       ))}
     </div>

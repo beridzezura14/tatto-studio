@@ -27,7 +27,7 @@ export default function GalleryPage() {
     <main className="min-h-screen bg-[#050505] text-[#f5f1ea]">
 
 
-      <section className="px-6 pb-28 pt-20 md:px-10">
+      <section className="px-6 pb-28 pt-32 md:px-10 md:pt-40">
         <div className="mx-auto max-w-7xl">
           <div className="mb-16">
             <p className="mb-6 text-xs uppercase tracking-[0.45em] text-white/35">

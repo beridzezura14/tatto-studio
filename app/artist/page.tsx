@@ -13,7 +13,7 @@ export default function ArtistPage() {
     <main className="bg-[#050505] text-[#f5f1ea]">
 
 
-      <section className="relative overflow-hidden px-6 pb-28 pt-20 md:px-10 md:pb-36">
+      <section className="relative overflow-hidden px-6 pb-28 pt-32 md:px-10 md:pb-36 md:pt-40">
         <div className="absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-white/[0.03] blur-3xl" />
 
         <div className="mx-auto max-w-7xl">
